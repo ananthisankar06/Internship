@@ -1,0 +1,6 @@
+{
+  "name": "FoodLoop",
+  "description": "Save Food, Save Money, Reduce Waste. A smart food rescue marketplace connecting local restaurants with diners to rescue safe surplus meals before closing time.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

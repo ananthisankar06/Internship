@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Antonio", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee strip for scrolling food rescue ticker */
+@keyframes foodloop-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: foodloop-marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 23, 21, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 23, 21, 0.28);
+}
+
+/* Floating ambient bob for hero botanical cutouts */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes float-slow-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-7deg);
+  }
+}
+
+.hero-float-a {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+.hero-float-b {
+  animation: float-slow-alt 7.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float-a,
+  .hero-float-b {
+    animation: none;
+  }
+}
+
+/* Subtle Portal Micro-Animations (shared across Customer, Restaurant, Admin & Dashboard) */
+@keyframes portal-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portal-panel-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes portal-code-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(18, 55, 42, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(18, 55, 42, 0);
+  }
+}
+
+@keyframes portal-bar-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.portal-enter {
+  animation: portal-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portal-enter-delay-1 {
+  animation: portal-fade-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.portal-enter-delay-2 {
+  animation: portal-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.portal-enter-delay-3 {
+  animation: portal-fade-up 0.52s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.portal-panel {
+  animation: portal-panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portal-card-hover {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+}
+
+.portal-card-hover:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 12px 26px -14px rgba(20, 23, 21, 0.18);
+  border-color: rgba(18, 55, 42, 0.28);
+}
+
+.portal-code-pulse {
+  animation: portal-code-glow 2.4s ease-in-out infinite;
+}
+
+.portal-bar {
+  transform-origin: left center;
+  animation: portal-bar-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-enter,
+  .portal-enter-delay-1,
+  .portal-enter-delay-2,
+  .portal-enter-delay-3,
+  .portal-panel,
+  .portal-code-pulse,
+  .portal-bar {
+    animation: none;
+  }
+  .portal-card-hover {
+    transition: none;
+  }
+  .portal-card-hover:hover {
+    transform: none;
+  }
+}
+
